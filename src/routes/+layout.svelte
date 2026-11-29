@@ -24,7 +24,8 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" href={favicon} type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<!-- Preload the fonts actually used for the earliest-rendered, most
 	     shift-prone text (H1 heading weight + regular/medium body text) so
 	     the browser fetches them in parallel with HTML parsing instead of
