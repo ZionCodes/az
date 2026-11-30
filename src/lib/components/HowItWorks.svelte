@@ -39,28 +39,28 @@
 	// full class strings so Tailwind generates them
 	const accents = {
 		blue: {
-			text: 'text-blue-700 dark:text-blue-400',
-			soft: 'bg-blue-500/10',
-			dot: 'bg-blue-600',
-			bar: 'bg-blue-600'
+			text: 'text-brand',
+			soft: 'bg-brand-fill/10',
+			dot: 'bg-brand-fill',
+			bar: 'bg-brand-fill'
 		},
 		violet: {
-			text: 'text-violet-700 dark:text-violet-400',
-			soft: 'bg-violet-500/10',
-			dot: 'bg-violet-600',
-			bar: 'bg-violet-600'
+			text: 'text-brand',
+			soft: 'bg-brand-fill/10',
+			dot: 'bg-brand-fill',
+			bar: 'bg-brand-fill'
 		},
 		orange: {
-			text: 'text-orange-700 dark:text-orange-400',
-			soft: 'bg-orange-500/10',
-			dot: 'bg-orange-600',
-			bar: 'bg-orange-600'
+			text: 'text-brand',
+			soft: 'bg-brand-fill/10',
+			dot: 'bg-brand-fill',
+			bar: 'bg-brand-fill'
 		},
 		emerald: {
-			text: 'text-emerald-700 dark:text-emerald-400',
-			soft: 'bg-emerald-500/10',
-			dot: 'bg-emerald-600',
-			bar: 'bg-emerald-600'
+			text: 'text-brand',
+			soft: 'bg-brand-fill/10',
+			dot: 'bg-brand-fill',
+			bar: 'bg-brand-fill'
 		}
 	};
 

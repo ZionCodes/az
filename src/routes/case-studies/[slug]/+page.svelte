@@ -13,22 +13,41 @@
 	let jsonLd = $derived(
 		JSON.stringify({
 			'@context': 'https://schema.org',
-			'@type': 'BlogPosting',
-			headline: post.title,
-			description: post.introduction,
-			image: ogImage,
-			datePublished: new Date(post.created).toISOString(),
-			author: {
-				'@type': 'Person',
-				name: 'Zion Gonet',
-				url: 'https://www.automationzion.com/about'
-			},
-			publisher: {
-				'@type': 'Organization',
-				name: 'AutomationZion',
-				logo: { '@type': 'ImageObject', url: 'https://www.automationzion.com/og/og-home.png' }
-			},
-			mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }
+			'@graph': [
+				{
+					'@type': 'Article',
+					headline: post.title,
+					description: post.introduction,
+					image: ogImage,
+					datePublished: new Date(post.created).toISOString(),
+					author: {
+						'@type': 'Person',
+						'@id': 'https://www.automationzion.com/#person',
+						name: 'Zion Gonet',
+						url: 'https://www.automationzion.com/about'
+					},
+					publisher: { '@id': 'https://www.automationzion.com/#person' },
+					mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }
+				},
+				{
+					'@type': 'BreadcrumbList',
+					itemListElement: [
+						{
+							'@type': 'ListItem',
+							position: 1,
+							name: 'Home',
+							item: 'https://www.automationzion.com/'
+						},
+						{
+							'@type': 'ListItem',
+							position: 2,
+							name: 'Case Studies',
+							item: 'https://www.automationzion.com/case-studies'
+						},
+						{ '@type': 'ListItem', position: 3, name: post.title }
+					]
+				}
+			]
 		})
 	);
 	let jsonLdScriptTag = $derived(
@@ -59,7 +78,12 @@
 <div class="flex min-h-screen flex-col">
 	<Header />
 	<main class="grow">
-		<PostDetail {post} backHref="/case-studies" backLabel="Back to Case Studies" />
+		<PostDetail
+			{post}
+			related={data.related}
+			backHref="/case-studies"
+			backLabel="Back to Case Studies"
+		/>
 	</main>
 	<Footer />
 </div>

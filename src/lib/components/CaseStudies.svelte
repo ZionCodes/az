@@ -11,11 +11,11 @@
 
 	// one accent color per card, cycled through the list
 	const caseAccents = [
-		{ num: 'text-blue-600', arrow: 'group-hover:text-blue-600' },
-		{ num: 'text-violet-600', arrow: 'group-hover:text-violet-600' },
-		{ num: 'text-orange-600', arrow: 'group-hover:text-orange-600' },
-		{ num: 'text-emerald-600', arrow: 'group-hover:text-emerald-600' },
-		{ num: 'text-rose-600', arrow: 'group-hover:text-rose-600' }
+		{ num: 'text-brand', arrow: 'group-hover:text-brand' },
+		{ num: 'text-brand', arrow: 'group-hover:text-brand' },
+		{ num: 'text-brand', arrow: 'group-hover:text-brand' },
+		{ num: 'text-brand', arrow: 'group-hover:text-brand' },
+		{ num: 'text-brand', arrow: 'group-hover:text-brand' }
 	];
 </script>
 

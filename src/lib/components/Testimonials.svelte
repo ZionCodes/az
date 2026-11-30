@@ -5,7 +5,7 @@
 
 	let { items = defaultTestimonials } = $props();
 
-	const accents = ['text-blue-600', 'text-violet-600', 'text-orange-600'];
+	const accents = ['text-brand', 'text-brand', 'text-brand'];
 
 	let featured = $derived(items[0]);
 	let rest = $derived(items.slice(1));

@@ -1,5 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
-import { getPostBySlug } from '#lib/server/posts.js';
+import { getPostBySlug, getRelatedPosts } from '#lib/server/posts.js';
 
 export async function load({ params, locals, setHeaders }) {
 	setHeaders({
@@ -23,5 +23,8 @@ export async function load({ params, locals, setHeaders }) {
 	// forwards to the current one instead of serving a duplicate page
 	if (params.slug !== post.slug) throw redirect(301, `/case-studies/${post.slug}`);
 
-	return { post };
+	// a failed lookup only drops the "Keep reading" block, never the page
+	const related = await getRelatedPosts(locals.pb, post).catch(() => []);
+
+	return { post, related };
 }

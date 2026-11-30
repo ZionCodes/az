@@ -40,15 +40,30 @@
 					datePublished: new Date(post.created).toISOString(),
 					author: {
 						'@type': 'Person',
+						'@id': 'https://www.automationzion.com/#person',
 						name: 'Zion Gonet',
 						url: 'https://www.automationzion.com/about'
 					},
-					publisher: {
-						'@type': 'Organization',
-						name: 'AutomationZion',
-						logo: { '@type': 'ImageObject', url: 'https://www.automationzion.com/og/og-home.png' }
-					},
+					publisher: { '@id': 'https://www.automationzion.com/#person' },
 					mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }
+				},
+				{
+					'@type': 'BreadcrumbList',
+					itemListElement: [
+						{
+							'@type': 'ListItem',
+							position: 1,
+							name: 'Home',
+							item: 'https://www.automationzion.com/'
+						},
+						{
+							'@type': 'ListItem',
+							position: 2,
+							name: 'Blog',
+							item: 'https://www.automationzion.com/blog'
+						},
+						{ '@type': 'ListItem', position: 3, name: post.title }
+					]
 				},
 				...(faqItems.length
 					? [
@@ -93,7 +108,7 @@
 <div class="flex min-h-screen flex-col">
 	<Header />
 	<main class="grow">
-		<PostDetail {post} backHref="/blog" backLabel="Back to Blog" />
+		<PostDetail {post} related={data.related} backHref="/blog" backLabel="Back to Blog" />
 	</main>
 	<Footer />
 </div>

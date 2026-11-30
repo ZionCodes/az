@@ -2,7 +2,7 @@
 	import CallToAction from '#lib/components/CallToAction.svelte';
 	import automationzion from '#lib/assets/images/zg-avatar.webp';
 
-	let { post, backHref, backLabel } = $props();
+	let { post, related = [], backHref, backLabel } = $props();
 </script>
 
 <article class="mx-auto max-w-2xl px-6 py-16 md:py-24">
@@ -68,7 +68,7 @@
 			src={post.thumbnailUrl}
 			alt={post.title}
 			fetchpriority="high"
-			class="mt-10 aspect-video w-full rounded-2xl object-cover"
+			class="mt-10 aspect-[4/3] w-full rounded-2xl object-cover"
 		/>
 	{/if}
 
@@ -78,6 +78,44 @@
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		{@html post.article}
 	</div>
+
+	{#if related.length}
+		<nav aria-labelledby="keep-reading" class="mt-16 border-t pt-10">
+			<h2 id="keep-reading" class="font-heading text-xl font-semibold text-foreground">
+				Keep reading
+			</h2>
+			<ul class="mt-5 grid gap-3">
+				{#each related as item (item.href)}
+					<li>
+						<a
+							href={item.href}
+							class="group flex items-center justify-between gap-4 rounded-xl border bg-card px-5 py-4 transition-colors hover:border-foreground/30"
+						>
+							<span>
+								<span class="block text-xs tracking-[0.15em] text-muted-foreground uppercase">
+									{item.label}
+								</span>
+								<span class="mt-1 block font-medium text-foreground">{item.title}</span>
+							</span>
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+								class="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1"
+							>
+								<path d="m9 18 6-6-6-6" />
+							</svg>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</nav>
+	{/if}
 </article>
 
 <CallToAction location="post_cta" />
@@ -161,6 +199,10 @@
 		height: auto;
 		border: 1px solid var(--border);
 		background: #fff;
+	}
+	/* white diagrams and screenshots glare on the dark page; soften them a little */
+	:global(.dark) .article-content :global(figure img) {
+		filter: brightness(0.85) contrast(1.05);
 	}
 	.article-content :global(figcaption) {
 		margin-top: 0.5rem;

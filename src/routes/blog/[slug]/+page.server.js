@@ -1,5 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
-import { getPostBySlug, idFromSlug, slugify } from '#lib/server/posts.js';
+import { getPostBySlug, getRelatedPosts, idFromSlug, slugify } from '#lib/server/posts.js';
 
 // Old posts that were taken down, mapped to the closest current post
 // (or to the blog index when nothing current covers the same ground), so
@@ -45,5 +45,8 @@ export async function load({ params, locals, setHeaders }) {
 	// forwards to the current one instead of serving a duplicate page
 	if (params.slug !== post.slug) throw redirect(301, `/blog/${post.slug}`);
 
-	return { post };
+	// a failed lookup only drops the "Keep reading" block, never the page
+	const related = await getRelatedPosts(locals.pb, post).catch(() => []);
+
+	return { post, related };
 }

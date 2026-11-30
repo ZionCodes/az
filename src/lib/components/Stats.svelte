@@ -2,12 +2,12 @@
 	import { reveal } from '#lib/actions/reveal.js';
 
 	const stats = [
-		{ value: '3+', label: 'Years building automation and GTM systems', color: 'text-blue-600' },
-		{ value: '20+', label: 'Systems shipped and still running', color: 'text-violet-600' },
+		{ value: '3+', label: 'Years building automation and GTM systems', color: 'text-brand' },
+		{ value: '20+', label: 'Systems shipped and still running', color: 'text-brand' },
 		{
 			value: '10+',
 			label: 'Hours a week of commission admin taken off one sales team',
-			color: 'text-orange-600'
+			color: 'text-brand'
 		}
 	];
 </script>

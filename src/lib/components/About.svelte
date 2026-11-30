@@ -1,5 +1,6 @@
 <script>
 	import automationzion from '#lib/assets/images/automationzion-profile.webp';
+	import automationzion400 from '#lib/assets/images/automationzion-profile-400.webp';
 	import { Signature } from '#lib/components/spell/signature/index.js';
 	import { playOnView } from '#lib/actions/playOnView.js';
 </script>
@@ -11,6 +12,7 @@
 		>
 			<img
 				src={automationzion}
+				srcset="{automationzion400} 400w, {automationzion} 720w"
 				alt="Zion Gonet, Automation Engineer and GTM Engineer"
 				width="420"
 				height="560"
