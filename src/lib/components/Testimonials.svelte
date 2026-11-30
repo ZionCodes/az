@@ -41,6 +41,8 @@
 {/snippet}
 
 {#snippet byline(item, i)}
+	<!-- only ever rendered inside a <figure> below -->
+	<!-- svelte-ignore a11y_figcaption_parent -->
 	<figcaption class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
 		<div class="flex items-center gap-3 text-left">
 			{#if item.avatar}

@@ -1,42 +1,29 @@
-# sv
+# automationzion.com
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Portfolio site for Zion Gonet, Automation Engineer and GTM Engineer.
 
-## Creating a project
+Built with SvelteKit, Svelte 5 and Tailwind CSS 4. Blog posts and case studies come from PocketBase. Deployed on Vercel.
 
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+## Run locally
 
 ```sh
-# recreate this project
-npx sv@0.16.6 create --template minimal --no-types --add prettier eslint tailwindcss="plugins:none" mcp="ide:claude-code+setup:remote" --install npm .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
+cp .env.example .env   # fill in the PocketBase values
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+## Scripts
 
-To create a production version of your app:
+- `npm run dev` starts the dev server
+- `npm run build` builds for production
+- `npm run preview` serves the production build
+- `npm run lint` checks formatting and lint rules
+- `npm run format` formats the code
 
-```sh
-npm run build
-```
+## Content
 
-You can preview the production build with `npm run preview`.
+Posts live in the PocketBase `posts` collection.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- `category` is `blog` or `case study`. A post with no category is a draft: it opens at its link but is not listed, not in the sitemap and not indexed.
+- `slug` sets the post's address. Leave it empty and the address is built from the title and record id. Old id addresses redirect to the slug.
+- `featured` shows a case study on the homepage.
