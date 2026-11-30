@@ -17,8 +17,10 @@ export async function load({ params, locals, setHeaders }) {
 		throw error(500, 'Something went wrong loading this case study');
 	}
 
-	// a post's slug follows its title, so an old link after a title change
-	// forwards to the current address instead of serving a duplicate page
+	// a blog post opened under /case-studies belongs under /blog
+	if (post.category === 'blog') throw redirect(301, `/blog/${post.slug}`);
+	// a post's address follows its custom slug or its title, so an old link
+	// forwards to the current one instead of serving a duplicate page
 	if (params.slug !== post.slug) throw redirect(301, `/case-studies/${post.slug}`);
 
 	return { post };

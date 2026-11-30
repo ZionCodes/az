@@ -19,7 +19,7 @@ export async function load({ params, locals, setHeaders }) {
 		if (!targetId) throw redirect(301, '/blog');
 		const target = await locals.pb
 			.collection('posts')
-			.getOne(targetId, { fields: 'id,title' })
+			.getOne(targetId, { fields: 'id,title,slug' })
 			.catch(() => null);
 		throw redirect(301, target ? `/blog/${slugify(target)}` : '/blog');
 	}
@@ -39,8 +39,10 @@ export async function load({ params, locals, setHeaders }) {
 		throw error(500, 'Something went wrong loading this post');
 	}
 
-	// a post's slug follows its title, so an old link after a title change
-	// forwards to the current address instead of serving a duplicate page
+	// a case study opened under /blog belongs under /case-studies
+	if (post.category === 'case study') throw redirect(301, `/case-studies/${post.slug}`);
+	// a post's address follows its custom slug or its title, so an old link
+	// forwards to the current one instead of serving a duplicate page
 	if (params.slug !== post.slug) throw redirect(301, `/blog/${post.slug}`);
 
 	return { post };

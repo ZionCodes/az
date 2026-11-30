@@ -1,4 +1,8 @@
+// a post with its own slug set in the CMS uses it as its address; every
+// other post keeps the title-plus-id address
 export function slugify(post) {
+	if (post.slug) return post.slug;
+
 	const base = post.title
 		.toLowerCase()
 		.trim()
@@ -47,7 +51,7 @@ function toSummary(post, pb, thumbSize = '400x300') {
 // fetch's own baseline). 8000 characters is still well past the plain-text length
 // of a normal post, so reading-time estimates stay accurate.
 const LIST_VIEW_FIELDS =
-	'id,collectionId,collectionName,title,introduction,tags,category,stat,created,thumbnail,article:excerpt(8000)';
+	'id,collectionId,collectionName,title,slug,introduction,tags,category,stat,created,thumbnail,article:excerpt(8000)';
 
 export async function listPostsByCategory(pb, category, { limit } = {}) {
 	const filter = `category = "${category}"`;
@@ -75,12 +79,33 @@ export async function getFeaturedCaseStudies(pb) {
 	return records.map((post) => toSummary(post, pb));
 }
 
+const RECORD_ID = /^[a-z0-9]{15}$/;
+
+// Links ending in a record id (every older address) are looked up by id; if
+// that finds nothing, the whole address is tried as a custom slug. Either
+// way the loader then redirects to the post's current address.
+async function findPost(pb, slug) {
+	const id = idFromSlug(slug);
+	if (RECORD_ID.test(id)) {
+		const byId = await pb
+			.collection('posts')
+			.getOne(id)
+			.catch((err) => {
+				if (err.status === 404) return null;
+				throw err;
+			});
+		if (byId) return byId;
+	}
+	return pb.collection('posts').getFirstListItem(pb.filter('slug = {:slug}', { slug }));
+}
+
 export async function getPostBySlug(pb, slug) {
-	const post = await pb.collection('posts').getOne(idFromSlug(slug));
+	const post = await findPost(pb, slug);
 
 	return {
 		...toSummary(post, pb, '800x450'),
 		article: post.article,
+		category: post.category,
 		// no category = a draft: reachable by its link, listed nowhere, kept out of search
 		draft: !post.category
 	};
