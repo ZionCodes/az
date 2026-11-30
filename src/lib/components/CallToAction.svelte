@@ -32,7 +32,7 @@
 			</p>
 			<div class="mt-6 flex flex-wrap justify-center gap-3">
 				<a
-					href="mailto:ziongonet@gmail.com"
+					href="mailto:hello@automationzion.com"
 					onclick={() => trackEvent('contact_click', { location })}
 					class="hover-smile group inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary py-1 pr-1.5 pl-6 text-sm font-medium text-primary-foreground shadow-xs transition-all hover:bg-primary/90"
 				>

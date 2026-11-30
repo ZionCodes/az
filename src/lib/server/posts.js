@@ -82,8 +82,8 @@ export async function getFeaturedCaseStudies(pb) {
 const RECORD_ID = /^[a-z0-9]{15}$/;
 
 // Links ending in a record id (every older address) are looked up by id; if
-// that finds nothing, the whole address is tried as a custom slug. Either
-// way the loader then redirects to the post's current address.
+// that finds nothing, the whole address is tried as a current slug and then
+// as a previous one. The loader then redirects to the post's current address.
 async function findPost(pb, slug) {
 	const id = idFromSlug(slug);
 	if (RECORD_ID.test(id)) {
@@ -96,7 +96,26 @@ async function findPost(pb, slug) {
 			});
 		if (byId) return byId;
 	}
-	return pb.collection('posts').getFirstListItem(pb.filter('slug = {:slug}', { slug }));
+	const bySlug = await pb
+		.collection('posts')
+		.getFirstListItem(pb.filter('slug = {:slug}', { slug }))
+		.catch((err) => {
+			if (err.status === 404) return null;
+			throw err;
+		});
+	if (bySlug) return bySlug;
+
+	// a renamed post lists its previous slugs (one per line or comma
+	// separated); `~` is a contains match, so confirm the exact entry
+	const renamed = await pb
+		.collection('posts')
+		.getList(1, 5, { filter: pb.filter('old_slugs ~ {:slug}', { slug }) });
+	const post = renamed.items.find((p) => p.old_slugs.split(/[\s,]+/).includes(slug));
+	if (post) return post;
+
+	const notFound = new Error('Post not found');
+	notFound.status = 404;
+	throw notFound;
 }
 
 export async function getPostBySlug(pb, slug) {

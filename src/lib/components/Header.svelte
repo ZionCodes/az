@@ -83,7 +83,7 @@
 					{/each}
 				</div>
 				<a
-					href="mailto:ziongonet@gmail.com"
+					href="mailto:hello@automationzion.com"
 					onclick={() => trackEvent('contact_click', { location: 'header' })}
 					class="hover-smile inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground shadow-xs transition-all hover:bg-primary/90"
 				>
@@ -189,7 +189,7 @@
 		</div>
 		<div class="mt-12 flex flex-col gap-2">
 			<a
-				href="mailto:ziongonet@gmail.com"
+				href="mailto:hello@automationzion.com"
 				onclick={() => {
 					trackEvent('contact_click', { location: 'header_mobile' });
 					closeMobileNav();
