@@ -187,7 +187,7 @@
 				View Case Studies
 			</a>
 			<a
-				href="mailto:hello@automationzion.com"
+				href="mailto:ziongonet@gmail.com"
 				onclick={() => trackEvent('contact_click', { location: 'hero' })}
 				class="hover-smile inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-xs transition-all hover:bg-primary/90"
 			>
