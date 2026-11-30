@@ -30,3 +30,6 @@ vite.config.ts.timestamp-*
 /.claude/
 /.mcp.json
 /.vscode/
+
+# unredacted case study screenshots (medical topics, webhook addresses)
+src/lib/assets/images/case-studies/*/originals/
