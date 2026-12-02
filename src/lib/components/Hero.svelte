@@ -5,20 +5,30 @@
 	import { backOut, cubicOut } from 'svelte/easing';
 	import { trackEvent } from '#lib/analytics.js';
 
-	// article is explicit per phrase rather than guessed from the first letter --
-	// acronyms are pronounced as letter names ("CRM" -> "see", a consonant sound,
-	// so "a CRM system" is correct) which a simple vowel-letter check gets wrong
+	// each phrase completes "I build the ___ your team runs on"; `short` is used on
+	// phones, where the long form would push the headline onto a third line
 	const phrases = [
-		{ text: 'CRM system', article: 'A' },
-		{ text: 'workflow engine', article: 'A' },
-		{ text: 'GTM stack', article: 'A' },
-		{ text: 'AI system', article: 'An' }
+		{ text: 'CRM' },
+		{ text: 'workflows' },
+		{ text: 'outbound engine', short: 'outbound' },
+		{ text: 'AI systems' }
 	];
 
 	let phraseIndex = $state(0);
 	let reducedMotion = $state(false);
-	let currentPhrase = $derived(phrases[phraseIndex].text);
-	let currentArticle = $derived(phrases[phraseIndex].article);
+	let narrow = $state(false);
+	let currentPhrase = $derived(
+		narrow && phrases[phraseIndex].short ? phrases[phraseIndex].short : phrases[phraseIndex].text
+	);
+
+	$effect(() => {
+		if (!browser) return;
+		const query = window.matchMedia('(max-width: 639px)');
+		const update = () => (narrow = query.matches);
+		update();
+		query.addEventListener('change', update);
+		return () => query.removeEventListener('change', update);
+	});
 
 	// staggerFrom: "last" — the rightmost character animates first, matching the reference.
 	// Flat (not nested per-word) because Svelte doesn't fire in:/out: transitions on elements
@@ -142,9 +152,9 @@
 		<h1
 			class="text-center font-heading text-4xl font-medium tracking-tight text-balance [text-shadow:0_0_50px_color-mix(in_oklab,var(--foreground)_20%,transparent)] md:text-5xl lg:text-6xl"
 		>
-			{currentArticle}
+			I build the
 			<span
-				class="relative inline-grid overflow-hidden rounded-lg bg-[#ff5941] px-2 py-0.5 align-baseline text-white sm:px-2 sm:py-1 md:px-3 md:py-2"
+				class="relative inline-grid overflow-hidden rounded-lg bg-brand-fill px-2 py-0.5 align-baseline text-white sm:px-2 sm:py-1 md:px-3 md:py-2"
 				style={hasMeasured ? `width: ${pillWidth.current}px;` : ''}
 			>
 				<span
@@ -166,9 +176,8 @@
 					{/each}
 				</span>
 			</span>
-			that finally
 			<br />
-			works as hard as you do
+			your team runs on
 		</h1>
 
 		<p
