@@ -103,7 +103,7 @@
 							>
 								<rect width="386" height="123" rx="10" />
 								<g clip-path="url(#clip0_svc_106p)">
-									<circle class="text-brand-fill" cx="29" cy="29" r="15" fill="currentColor" />
+									<circle class="text-violet-500" cx="29" cy="29" r="15" fill="currentColor" />
 									<path d="M23 33h3v-9h-3zM27.5 33h3v-13h-3zM32 33h3v-6h-3z" fill="white" />
 									<text x="55" y="34" font-size="15" font-weight="600" fill="currentColor">
 										Reporting
@@ -133,7 +133,7 @@
 									fill="url(#paint0_linear_svc_106p)"
 								/>
 								<path
-									class="svc-chart-line text-brand-fill"
+									class="svc-chart-line text-violet-500"
 									d="M3 121.077C3 121.077 15.3041 93.6691 36.0195 87.756C56.7349 81.8429 66.6632 80.9723 66.6632 80.9723C66.6632 80.9723 80.0327 80.9723 91.4656 80.9723C102.898 80.9723 100.415 64.2824 108.556 64.2824C116.696 64.2824 117.693 92.1332 125.226 92.1332C132.759 92.1332 142.07 78.5115 153.591 80.9723C165.113 83.433 186.092 92.1332 193 92.1332C199.908 92.1332 205.274 64.2824 213.017 64.2824C220.76 64.2824 237.832 93.8946 243.39 92.1332C248.948 90.3718 257.923 60.5 265.284 60.5C271.145 60.5 283.204 87.7182 285.772 87.756C293.823 87.8746 299.2 73.0802 304.411 73.0802C311.283 73.0802 321.425 65.9506 333.552 64.2824C345.68 62.6141 346.91 82.4553 362.27 80.9723C377.629 79.4892 383 106.605 383 106.605"
 									stroke="currentColor"
 									stroke-width="3"
@@ -148,7 +148,7 @@
 										y2="123"
 										gradientUnits="userSpaceOnUse"
 									>
-										<stop class="text-brand-fill/15" stop-color="currentColor" />
+										<stop class="text-violet-500/15" stop-color="currentColor" />
 										<stop
 											class="text-transparent"
 											offset="1"
@@ -182,7 +182,7 @@
 					<div class="grid px-6 pt-6 sm:grid-cols-2">
 						<div class="relative z-10 flex flex-col justify-between space-y-12 lg:space-y-6">
 							<div
-								class="svc-icon-badge flex size-10 items-center justify-center rounded-lg bg-brand-fill/10 text-brand ring-1 ring-brand-fill/20"
+								class="svc-icon-badge flex size-10 items-center justify-center rounded-lg bg-orange-500/10 text-orange-600 ring-1 ring-orange-500/20 dark:text-orange-400"
 							>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
@@ -279,23 +279,23 @@
 										class="svc-flow-line text-border"
 									/>
 
-									<circle cx="127" cy="85" r="3" class="text-brand-fill" fill="currentColor" />
-									<circle cx="240" cy="85" r="3" class="text-brand-fill" fill="currentColor" />
-									<circle cx="127" cy="146" r="3" class="text-brand-fill" fill="currentColor" />
-									<circle cx="240" cy="146" r="3" class="text-brand-fill" fill="currentColor" />
-									<circle cx="183" cy="72" r="3" class="text-brand-fill" fill="currentColor" />
+									<circle cx="127" cy="85" r="3" class="text-orange-500" fill="currentColor" />
+									<circle cx="240" cy="85" r="3" class="text-orange-500" fill="currentColor" />
+									<circle cx="127" cy="146" r="3" class="text-orange-500" fill="currentColor" />
+									<circle cx="240" cy="146" r="3" class="text-orange-500" fill="currentColor" />
+									<circle cx="183" cy="72" r="3" class="text-orange-500" fill="currentColor" />
 
 									<circle
 										cx="183"
 										cy="115"
 										r="30"
-										class="svc-hub-ping text-brand-fill"
+										class="svc-hub-ping text-orange-500"
 										fill="none"
 										stroke="currentColor"
 										stroke-width="2"
 									/>
 									<g class="svc-hub">
-										<circle cx="183" cy="115" r="30" class="text-brand-fill" fill="currentColor" />
+										<circle cx="183" cy="115" r="30" class="text-orange-500" fill="currentColor" />
 										<path
 											d="M183 100v30M168 115h30"
 											class="text-white"
@@ -318,7 +318,7 @@
 					<div class="grid h-full px-6 pt-6 sm:grid-cols-2">
 						<div class="relative z-10 flex flex-col justify-between space-y-12 lg:space-y-6">
 							<div
-								class="svc-icon-badge flex size-10 items-center justify-center rounded-lg bg-brand-fill/10 text-brand ring-1 ring-brand-fill/20"
+								class="svc-icon-badge flex size-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400"
 							>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
@@ -392,7 +392,7 @@
 					<div class="grid px-6 pt-6 sm:grid-cols-2">
 						<div class="relative z-10 flex flex-col justify-between space-y-12 lg:space-y-6">
 							<div
-								class="svc-icon-badge flex size-10 items-center justify-center rounded-lg bg-brand-fill/10 text-brand ring-1 ring-brand-fill/20"
+								class="svc-icon-badge flex size-10 items-center justify-center rounded-lg bg-rose-500/10 text-rose-600 ring-1 ring-rose-500/20 dark:text-rose-400"
 							>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"

@@ -150,11 +150,11 @@
 		</a>
 
 		<h1
-			class="text-center font-heading text-4xl font-medium tracking-tight text-balance [text-shadow:0_0_50px_color-mix(in_oklab,var(--foreground)_20%,transparent)] md:text-5xl lg:text-6xl"
+			class="animate-in text-center font-heading text-4xl font-medium tracking-tight text-balance delay-100 duration-500 ease-out fill-mode-backwards slide-in-from-bottom-10 [text-shadow:0_0_50px_color-mix(in_oklab,var(--foreground)_20%,transparent)] fade-in md:text-5xl lg:text-6xl"
 		>
 			I build the
 			<span
-				class="relative inline-grid overflow-hidden rounded-lg bg-brand-fill px-2 py-0.5 align-baseline text-white sm:px-2 sm:py-1 md:px-3 md:py-2"
+				class="relative inline-grid overflow-hidden rounded-lg bg-[#ff5941] px-2 py-0.5 align-baseline text-white sm:px-2 sm:py-1 md:px-3 md:py-2"
 				style={hasMeasured ? `width: ${pillWidth.current}px;` : ''}
 			>
 				<span

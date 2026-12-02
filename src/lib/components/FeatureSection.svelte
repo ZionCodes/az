@@ -7,16 +7,16 @@
 
 <section class="cv-auto">
 	<div class="py-16 md:py-24">
-		<div class="mx-auto w-full max-w-5xl px-6">
+		<div class="mx-auto w-full max-w-5xl px-2 md:px-6">
 			<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 				<div
 					use:reveal={{ delay: 0 }}
 					use:playOnView={{ class: 'feat-play', enterDelay: 600 }}
-					class="feat-card col-span-full overflow-hidden rounded-xl bg-foreground/5 text-card-foreground opacity-0 ring-1 ring-foreground/[0.06] dark:bg-muted/80"
+					class="feat-card col-span-full overflow-hidden rounded-xl bg-foreground/5 text-card-foreground opacity-0 dark:bg-muted/80"
 				>
 					<div class="p-6 md:p-8">
 						<div
-							class="feat-icon-badge flex size-10 items-center justify-center rounded-lg bg-brand-fill/10 text-brand ring-1 ring-brand-fill/20"
+							class="feat-icon-badge flex size-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 ring-1 ring-blue-500/20 dark:text-blue-400"
 						>
 							<svg
 								xmlns="http://www.w3.org/2000/svg"
@@ -49,10 +49,10 @@
 				<div
 					use:reveal={{ delay: 80 }}
 					use:playOnView={{ class: 'feat-play', enterDelay: 680 }}
-					class="feat-card rounded-xl bg-foreground/5 p-6 text-card-foreground opacity-0 ring-1 ring-foreground/[0.06] dark:bg-muted/80"
+					class="feat-card rounded-xl bg-foreground/5 p-6 text-card-foreground opacity-0 dark:bg-muted/80"
 				>
 					<div
-						class="feat-icon-badge flex size-10 items-center justify-center rounded-lg bg-brand-fill/10 text-brand ring-1 ring-brand-fill/20"
+						class="feat-icon-badge flex size-10 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 ring-1 ring-violet-500/20 dark:text-violet-400"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
@@ -80,10 +80,10 @@
 				<div
 					use:reveal={{ delay: 160 }}
 					use:playOnView={{ class: 'feat-play', enterDelay: 760 }}
-					class="feat-card rounded-xl bg-foreground/5 p-6 text-card-foreground opacity-0 ring-1 ring-foreground/[0.06] dark:bg-muted/80"
+					class="feat-card rounded-xl bg-foreground/5 p-6 text-card-foreground opacity-0 dark:bg-muted/80"
 				>
 					<div
-						class="feat-icon-badge flex size-10 items-center justify-center rounded-lg bg-brand-fill/10 text-brand ring-1 ring-brand-fill/20"
+						class="feat-icon-badge flex size-10 items-center justify-center rounded-lg bg-orange-500/10 text-orange-600 ring-1 ring-orange-500/20 dark:text-orange-400"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
@@ -113,10 +113,10 @@
 				<div
 					use:reveal={{ delay: 240 }}
 					use:playOnView={{ class: 'feat-play', enterDelay: 840 }}
-					class="feat-card rounded-xl bg-foreground/5 p-6 text-card-foreground opacity-0 ring-1 ring-foreground/[0.06] dark:bg-muted/80"
+					class="feat-card rounded-xl bg-foreground/5 p-6 text-card-foreground opacity-0 dark:bg-muted/80"
 				>
 					<div
-						class="feat-icon-badge flex size-10 items-center justify-center rounded-lg bg-brand-fill/10 text-brand ring-1 ring-brand-fill/20"
+						class="feat-icon-badge flex size-10 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20 dark:text-emerald-400"
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"

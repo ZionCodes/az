@@ -48,7 +48,7 @@
 	class={[
 		'sticky top-0 z-50 mx-auto w-full max-w-4xl border-b border-transparent md:rounded-md md:border md:transition-all md:ease-out',
 		scrolled && [
-			'border-border bg-background/95 backdrop-blur-md supports-[backdrop-filter]:bg-background/85',
+			'border-border bg-background/95 backdrop-blur-sm supports-[backdrop-filter]:bg-background/50',
 			'md:top-2 md:max-w-3xl md:shadow'
 		]
 	]}
@@ -210,6 +210,6 @@
 		--toggle-hover-color: var(--color-amber-500, #f59e0b);
 	}
 	.header-mode-toggle:not(:has(circle)):hover svg {
-		--toggle-hover-color: var(--color-brand);
+		--toggle-hover-color: var(--color-indigo-500, #6366f1);
 	}
 </style>

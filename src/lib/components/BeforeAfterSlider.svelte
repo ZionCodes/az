@@ -331,7 +331,7 @@
 <div
 	bind:this={box}
 	class:is-live={live}
-	class="relative h-96 w-full cursor-col-resize touch-pan-y overflow-hidden rounded-b-xl select-none sm:h-96"
+	class="relative h-96 w-full cursor-col-resize touch-pan-y overflow-hidden select-none sm:h-96"
 	role="slider"
 	tabindex="0"
 	aria-label="Compare work done by hand with the automated version. Use the arrow keys to move the divider."
@@ -356,7 +356,7 @@
 	</div>
 
 	<div
-		class="pointer-events-none absolute inset-y-0 z-20 w-px bg-gradient-to-b from-transparent from-[5%] via-brand-fill to-transparent to-[95%]"
+		class="pointer-events-none absolute inset-y-0 z-20 w-px bg-gradient-to-b from-transparent from-[5%] via-indigo-500 to-transparent to-[95%]"
 		style="left: {position.current}%;"
 		aria-hidden="true"
 	>

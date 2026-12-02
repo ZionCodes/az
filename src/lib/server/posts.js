@@ -38,7 +38,7 @@ function toSummary(post, pb, thumbSize = '400x300') {
 		created: post.created,
 		slug: slugify(post),
 		thumbnailUrl: post.thumbnail
-			? pb.files.getURL(post, post.thumbnail, thumbSize ? { thumb: thumbSize } : {})
+			? pb.files.getURL(post, post.thumbnail, { thumb: thumbSize })
 			: null,
 		readingTime: estimateReadingTime(post.article)
 	};
@@ -118,49 +118,11 @@ async function findPost(pb, slug) {
 	throw notFound;
 }
 
-const STOP = new Set(['and', 'or', 'the', 'vs', 'a', 'for', 'to', 'of', 'in']);
-const words = (s = '') =>
-	new Set(
-		s
-			.toLowerCase()
-			.split(/[^a-z0-9]+/)
-			.filter((w) => w.length > 1 && !STOP.has(w))
-	);
-
-// Up to three published posts that share the most tag and title words with
-// this one; a blog post always gets one case study among them, so readers
-// can reach the proof from any article.
-export async function getRelatedPosts(pb, post) {
-	const records = await pb.collection('posts').getFullList({
-		filter: pb.filter('category != "" && id != {:id}', { id: post.id }),
-		fields: 'id,title,slug,tags,category'
-	});
-	const mine = words(`${post.label} ${post.title}`);
-	const score = (p) => [...words(`${p.tags} ${p.title}`)].filter((w) => mine.has(w)).length;
-	const ranked = records
-		.map((p) => ({ p, s: score(p) }))
-		.sort((a, b) => b.s - a.s)
-		.map(({ p }) => p);
-
-	let picks = ranked.filter((p) => p.category === post.category).slice(0, 3);
-	if (post.category === 'blog') {
-		const study = ranked.find((p) => p.category === 'case study');
-		if (study) picks = [...picks.slice(0, 2), study];
-	}
-	return picks.map((p) => ({
-		title: p.title,
-		label: p.category === 'case study' ? 'Case study' : 'Article',
-		href: `/${p.category === 'case study' ? 'case-studies' : 'blog'}/${slugify(p)}`
-	}));
-}
-
 export async function getPostBySlug(pb, slug) {
 	const post = await findPost(pb, slug);
 
 	return {
-		// full-size cover: PocketBase's 800x450 thumb is larger than the original
-		// and crops the 4:3 artwork to 16:9
-		...toSummary(post, pb, null),
+		...toSummary(post, pb, '800x450'),
 		article: post.article,
 		category: post.category,
 		// no category = a draft: reachable by its link, listed nowhere, kept out of search

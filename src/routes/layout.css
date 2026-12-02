@@ -68,9 +68,6 @@
 	--border: oklch(0.922 0 0);
 	--input: oklch(0.922 0 0);
 	--ring: oklch(0.708 0 0);
-	/* the one accent: coral for fills, a deeper coral for text on light surfaces */
-	--brand: #cc3f29;
-	--brand-fill: #ff5941;
 }
 
 .dark {
@@ -89,13 +86,9 @@
 	--border: oklch(1 0 0 / 10%);
 	--input: oklch(1 0 0 / 15%);
 	--ring: oklch(0.556 0 0);
-	--brand: #ff7a63;
-	--brand-fill: #ff5941;
 }
 
 @theme inline {
-	--color-brand: var(--brand);
-	--color-brand-fill: var(--brand-fill);
 	--font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
 	--font-heading: 'Clash Display', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
 	--animate-orbit: orbit calc(var(--duration) * 1s) linear infinite;
@@ -177,8 +170,8 @@
 	border-radius: 0.25em;
 	color: var(--foreground);
 	background-image: linear-gradient(
-		color-mix(in oklab, var(--brand-fill) 30%, transparent),
-		color-mix(in oklab, var(--brand-fill) 30%, transparent)
+		color-mix(in oklab, #ff5941 30%, transparent),
+		color-mix(in oklab, #ff5941 30%, transparent)
 	);
 	background-repeat: no-repeat;
 	background-size: 100% 100%;
