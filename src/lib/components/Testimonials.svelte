@@ -52,7 +52,7 @@
 					loading="lazy"
 					class="size-10 rounded-full border object-cover"
 				/>
-			{:else}
+			{:else if item.role}
 				<span
 					aria-hidden="true"
 					class="flex size-10 items-center justify-center rounded-full border bg-background text-xs font-medium text-muted-foreground"
@@ -62,7 +62,9 @@
 			{/if}
 			<div>
 				<cite class="block text-sm font-medium text-foreground not-italic">{item.name}</cite>
-				<span class="block text-xs text-muted-foreground">{item.role}, {item.company}</span>
+				<span class="block text-xs text-muted-foreground"
+					>{[item.role, item.company].filter(Boolean).join(', ')}</span
+				>
 			</div>
 		</div>
 
@@ -98,7 +100,7 @@
 			</div>
 
 			<figure
-				class="frame relative mx-auto mt-16 max-w-3xl space-y-8 px-6 py-10 opacity-0 md:px-12 md:py-12"
+				class="frame relative mx-auto mt-12 max-w-2xl space-y-6 px-6 py-8 opacity-0 md:px-10 md:py-10"
 				use:reveal={{ delay: 100 }}
 			>
 				<span class="rail rail-v left-0"></span>
@@ -107,7 +109,7 @@
 				<span class="rail rail-h bottom-0"></span>
 
 				<blockquote
-					class="text-xl leading-snug tracking-tight text-balance text-foreground md:text-2xl md:leading-snug"
+					class="text-base leading-relaxed text-pretty text-foreground md:text-lg md:leading-relaxed"
 				>
 					{@render quoteText(featured)}
 				</blockquote>
