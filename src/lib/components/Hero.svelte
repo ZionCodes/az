@@ -183,7 +183,7 @@
 		<p
 			class="mx-auto max-w-md animate-in text-center text-base tracking-wider text-foreground/80 delay-200 duration-500 ease-out fill-mode-backwards slide-in-from-bottom-10 fade-in sm:text-lg md:text-xl"
 		>
-			The handoffs, updates and follow-ups your team chases by hand, running on their own.
+			Hours back from manual work and the projects your team never had the time or skills to start.
 		</p>
 
 		<div
@@ -200,7 +200,7 @@
 				onclick={() => trackEvent('contact_click', { location: 'hero' })}
 				class="hover-smile inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-xs transition-all hover:bg-primary/90"
 			>
-				Get in touch
+				Email me
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"

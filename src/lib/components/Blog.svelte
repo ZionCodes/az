@@ -8,15 +8,15 @@
 			class="flex items-center justify-center gap-2 text-xs tracking-[0.2em] text-muted-foreground uppercase"
 		>
 			<span class="inline-block h-px w-8 bg-foreground/30"></span>
-			The Journal
+			Blog
 			<span class="inline-block h-px w-8 bg-foreground/30"></span>
 		</p>
 		<h1 class="font-heading text-3xl font-semibold text-foreground lg:text-4xl">
-			Breakdowns, decoded.
+			Automation and GTM Breakdowns
 		</h1>
 		<p class="text-muted-foreground">
-			Breakdowns of GTM systems, outbound engineering, CRM architecture and automation, written from
-			systems I've built.
+			Tool comparisons and how-tos on CRM, outbound, automation and AI, written from builds I've
+			shipped.
 		</p>
 	</div>
 

@@ -26,13 +26,13 @@
 				class="flex items-center justify-center gap-2 text-xs tracking-[0.2em] text-muted-foreground uppercase"
 			>
 				<span class="inline-block h-px w-8 bg-foreground/30"></span>
-				Proof of Work
+				Case Studies
 				<span class="inline-block h-px w-8 bg-foreground/30"></span>
 			</p>
 			<svelte:element this={headingTag} class="font-heading text-3xl font-semibold lg:text-4xl">
-				Case Studies
+				What Changed After Each System Went Live
 			</svelte:element>
-			<p class="text-muted-foreground">What changed after each system went live.</p>
+			<p class="text-muted-foreground">The problem, what I built and the result.</p>
 		</div>
 
 		<div class="mt-12 grid gap-6 md:grid-cols-2">
@@ -63,7 +63,9 @@
 							<svelte:element this={cardHeadingTag} class="font-heading text-xl font-semibold">
 								{study.title}
 							</svelte:element>
-							<p class="text-sm text-muted-foreground">{study.introduction}</p>
+							<p class="text-sm text-muted-foreground">
+								{study.introduction}
+							</p>
 						</div>
 						<span
 							class="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-foreground"

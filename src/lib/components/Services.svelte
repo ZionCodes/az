@@ -18,7 +18,8 @@
 				The Systems Behind Process and Revenue
 			</h2>
 			<p class="text-muted-foreground">
-				CRM, data, integrations, AI and outbound, scoped and built by one engineer.
+				One engineer for your CRM, workflow automation, data, AI and outbound, from picking the
+				stack to keeping it running.
 			</p>
 		</div>
 		<div class="relative">
@@ -33,7 +34,8 @@
 							Built Around How Your Team Works
 						</h3>
 						<p class="mt-4 text-sm text-muted-foreground">
-							Every build starts from how your team already sells, hands off and reports.
+							Help choosing tools that fit, moving off the ones that don't and building from scratch
+							when there's nothing yet.
 						</p>
 					</div>
 				</div>
@@ -81,8 +83,8 @@
 						<div class="relative z-10 mt-6 space-y-2 text-center">
 							<h3 class="font-heading text-lg font-medium transition">CRM Setup & Admin</h3>
 							<p class="text-sm text-muted-foreground">
-								Salesforce and HubSpot set up around how you sell. Records your reps don't
-								second-guess, with validation and permissions kept current.
+								Salesforce or HubSpot set up for the people who use it every day, with routing,
+								validation and permissions that keep up as the team grows.
 							</p>
 						</div>
 					</div>
@@ -202,8 +204,9 @@
 							<div class="space-y-2">
 								<h3 class="font-heading text-lg font-medium transition">Tool Integration</h3>
 								<p class="text-sm text-muted-foreground">
-									Every tool your team runs on, connected and kept in sync, so nothing gets
-									re-entered by hand or drifts out of date.
+									Custom integrations built on APIs and webhooks, with two-way sync, retries and
+									error alerts, so a change in one tool shows up everywhere else without anyone
+									copying it across.
 								</p>
 							</div>
 						</div>
@@ -341,8 +344,8 @@
 							<div class="space-y-2">
 								<h3 class="font-heading text-lg font-medium transition">AI Systems & Workflows</h3>
 								<p class="text-sm text-muted-foreground">
-									I find where AI moves a number the business already tracks, then build and ship
-									the agents and automations that do it.
+									AI built into how your business runs: automations and systems that get work done,
+									pulling context, acting across your tools and looping in a person when it matters.
 								</p>
 							</div>
 						</div>
@@ -411,8 +414,8 @@
 							<div class="space-y-2">
 								<h3 class="font-heading text-lg font-medium transition">Outbound Engineering</h3>
 								<p class="text-sm text-muted-foreground">
-									Signal-based prospecting, enrichment waterfalls and deliverability infrastructure,
-									judged by the pipeline and revenue they bring in.
+									Signal-based outbound that reaches accounts when they're ready to buy and gets
+									every reply to the right rep.
 								</p>
 							</div>
 						</div>

@@ -71,7 +71,7 @@
 </script>
 
 <svelte:head>
-	<title>{post.title} | AutomationZion</title>
+	<title>{post.title} | Zion Gonet</title>
 	<meta name="description" content={post.introduction} />
 	<link rel="canonical" href={canonicalUrl} />
 	{#if post.draft}<meta name="robots" content="noindex, nofollow" />{/if}

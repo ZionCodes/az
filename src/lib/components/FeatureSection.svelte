@@ -36,8 +36,8 @@
 							One System, Any Starting Point
 						</h3>
 						<p class="mt-3 max-w-2xl text-base/normal text-muted-foreground">
-							Whether you already run a revenue system or need one process automated somewhere in
-							the business, I start with what you have and build from there.
+							Whether it's one process in finance or ops or your whole revenue system, I work with
+							the tools you already have and only suggest a switch when it pays off.
 						</p>
 					</div>
 
@@ -70,7 +70,9 @@
 							<path d="M16 12h.01" />
 						</svg>
 					</div>
-					<h3 class="mt-4 font-heading text-lg font-medium text-foreground">Straight Answers</h3>
+					<h3 class="mt-4 font-heading text-lg font-medium text-foreground">
+						You'll Know Before Anything Breaks
+					</h3>
 					<p class="mt-3 text-base/normal text-muted-foreground">
 						Steady updates while it's being built and a plain warning when a fix you want would
 						break something else.

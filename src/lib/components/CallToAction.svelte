@@ -18,7 +18,7 @@
 					></span>
 					<span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span>
 				</span>
-				Currently available
+				Usually replies within a day
 			</span>
 			<h2 class="font-heading text-4xl font-medium text-balance">
 				Open to Full-Time Roles & Client Work
@@ -36,7 +36,7 @@
 					onclick={() => trackEvent('contact_click', { location })}
 					class="hover-smile group inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary py-1 pr-1.5 pl-6 text-sm font-medium text-primary-foreground shadow-xs transition-all hover:bg-primary/90"
 				>
-					<span>Get in touch</span>
+					<span>Email me</span>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						viewBox="0 0 24 24"

@@ -46,7 +46,7 @@
 					{@html logoMarkup}
 				</a>
 				<p class="mt-4 max-w-xs text-sm text-muted-foreground">
-					Automation Engineer & GTM Engineer building process and revenue infrastructure.
+					Zion Gonet, Automation Engineer & GTM Engineer.
 				</p>
 				<div class="mt-6 -ml-2 flex">
 					{#each social as item (item.label)}
@@ -86,7 +86,7 @@
 				</span>
 			</div>
 			<p class="text-sm text-muted-foreground">
-				&copy; {year} AutomationZion. All rights reserved.
+				&copy; {year} Zion Gonet
 			</p>
 		</div>
 	</div>

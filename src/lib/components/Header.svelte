@@ -87,7 +87,7 @@
 					onclick={() => trackEvent('contact_click', { location: 'header' })}
 					class="hover-smile inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground shadow-xs transition-all hover:bg-primary/90"
 				>
-					Get in touch
+					Email me
 				</a>
 			</div>
 
@@ -196,7 +196,7 @@
 				}}
 				class="hover-smile flex h-9 w-full items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-xs transition-all hover:bg-primary/90"
 			>
-				Get in touch
+				Email me
 			</a>
 		</div>
 	</div>

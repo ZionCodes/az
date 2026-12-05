@@ -4,34 +4,34 @@
 	const steps = [
 		{
 			number: '01',
-			title: 'Map the Process',
+			title: 'Map How the Work Runs',
 			deliverable: 'Process map',
 			description:
-				'You get a map of where data breaks, where handoffs fail and where the team is doing work a system should.',
+				'You get a map of how work moves through your team today: where handoffs fail, what a system should take over and what it could make possible.',
 			accent: 'blue'
 		},
 		{
 			number: '02',
-			title: 'Design the Architecture',
+			title: 'Approve the Design',
 			deliverable: 'System design',
 			description:
-				'You see the full design before anything is built: data model, workflow logic, integrations and what happens when something fails.',
+				'You approve the full design first: data model, workflow logic, integrations and what happens when something fails.',
 			accent: 'violet'
 		},
 		{
 			number: '03',
-			title: 'Build and Ship',
-			deliverable: 'Working v1',
+			title: 'Go Live on Real Data',
+			deliverable: 'First version live',
 			description:
-				'A working v1 goes live fast, tested on real data, then improved by what breaks in production.',
+				'A working first version goes live on your real data early, so you see it doing the job before anything else is built.',
 			accent: 'orange'
 		},
 		{
 			number: '04',
-			title: 'Own and Improve',
-			deliverable: 'Docs and ongoing fixes',
+			title: 'Improve as You Grow',
+			deliverable: 'Ongoing support',
 			description:
-				'I document everything and keep improving the system after launch as the business grows.',
+				'After launch I keep it running, track the number it was built to move and add what the business needs next.',
 			accent: 'emerald'
 		}
 	];
@@ -136,7 +136,7 @@
 		<span class="inline-block h-px w-8 bg-foreground/30"></span>
 	</p>
 	<h2 class="font-heading text-3xl font-semibold lg:text-4xl">
-		Four Steps From Broken Handoff to Running System
+		Four Steps From First Call to Running System
 	</h2>
 	<p class="text-muted-foreground">
 		The same four steps every time, so you always know what comes next.
