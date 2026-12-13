@@ -16,7 +16,7 @@
 
 	const title = 'Zion Gonet | Automation Engineer & GTM Engineer';
 	const description =
-		'Automation Engineer and GTM Engineer. The handoffs, updates and follow-ups your team chases by hand, running on their own. Open to roles and client work.';
+		'Automation Engineer and GTM Engineer. I build the CRM, workflows, outbound and AI systems your team runs on. Open to full-time roles and client work.';
 	const imageAlt =
 		'Zion Gonet, Automation Engineer and GTM Engineer. Process and revenue systems, built by one engineer.';
 
