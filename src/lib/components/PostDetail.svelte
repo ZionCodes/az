@@ -34,7 +34,10 @@
 		</p>
 	{/if}
 
-	<h1 class="mt-4 font-heading text-2xl font-medium text-foreground md:text-4xl md:leading-tight">
+	<h1
+		class="mt-4 font-heading text-2xl font-medium text-foreground md:text-4xl md:leading-tight"
+		style:view-transition-name="post-title-{post.slug}"
+	>
 		{post.title}
 	</h1>
 
@@ -69,6 +72,7 @@
 			alt={post.title}
 			fetchpriority="high"
 			class="mt-10 aspect-video w-full rounded-2xl object-cover"
+			style:view-transition-name="post-thumb-{post.slug}"
 		/>
 	{/if}
 

@@ -197,3 +197,31 @@
 		animation: none;
 	}
 }
+
+/* page changes (view transitions): the header stays put, the page
+   fades out and the new one rises in slightly; titles and thumbnails
+   glide from the card to the page */
+@keyframes vt-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes vt-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+::view-transition-old(root) {
+	animation: vt-out 160ms ease-in both;
+}
+::view-transition-new(root) {
+	animation: vt-in 280ms cubic-bezier(0.2, 0, 0, 1) 60ms both;
+}
+::view-transition-group(*) {
+	animation-duration: 340ms;
+	animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-group(root) {
+	animation: none;
+}

@@ -45,6 +45,7 @@
 </script>
 
 <header
+	style:view-transition-name="site-header"
 	class={[
 		'sticky top-0 z-50 mx-auto w-full max-w-4xl border-b border-transparent md:rounded-md md:border md:transition-all md:ease-out',
 		scrolled && [

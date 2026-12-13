@@ -6,13 +6,25 @@
 	import satoshi400 from '#lib/assets/fonts/satoshi-400.woff2?url';
 	import satoshi500 from '#lib/assets/fonts/satoshi-500.woff2?url';
 	import { onMount } from 'svelte';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { initAnalytics, trackPageview } from '#lib/analytics.js';
 
 	let { children } = $props();
 
 	onMount(() => {
 		initAnalytics();
+	});
+
+	// smooth page changes where the browser supports view transitions
+	onNavigate((navigation) => {
+		if (!document.startViewTransition) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
 	});
 
 	// afterNavigate also fires once for the initial page load, not just

@@ -60,7 +60,11 @@
 							{/if}
 						</div>
 						<div class="space-y-2">
-							<svelte:element this={cardHeadingTag} class="font-heading text-xl font-semibold">
+							<svelte:element
+								this={cardHeadingTag}
+								class="font-heading text-xl font-semibold"
+								style:view-transition-name="post-title-{study.slug}"
+							>
 								{study.title}
 							</svelte:element>
 							<p class="text-sm text-muted-foreground">

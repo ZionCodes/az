@@ -40,6 +40,7 @@
 							width="192"
 							height="144"
 							class="aspect-video w-full flex-shrink-0 rounded-lg object-cover transition-transform duration-500 group-hover:scale-105 sm:aspect-auto sm:h-36 sm:w-48"
+							style:view-transition-name="post-thumb-{post.slug}"
 						/>
 					{:else}
 						<div
@@ -49,7 +50,10 @@
 						</div>
 					{/if}
 					<div class="flex min-w-0 flex-col gap-2">
-						<h2 class="font-heading text-base leading-snug font-semibold text-foreground">
+						<h2
+							class="font-heading text-base leading-snug font-semibold text-foreground"
+							style:view-transition-name="post-title-{post.slug}"
+						>
 							{post.title}
 						</h2>
 						<p class="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
