@@ -86,6 +86,27 @@
 					{item.result.label}
 				</span>
 			</svelte:element>
+		{:else if item.href}
+			<a
+				href={item.href}
+				class="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground"
+			>
+				<span class="underline-offset-4 group-hover:underline">Read the case study</span>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+					class="size-3.5 transition-transform group-hover:translate-x-0.5"
+				>
+					<path d="M5 12h14" />
+					<path d="m12 5 7 7-7 7" />
+				</svg>
+			</a>
 		{/if}
 	</figcaption>
 {/snippet}
@@ -109,7 +130,7 @@
 				<span class="rail rail-h bottom-0"></span>
 
 				<blockquote
-					class="text-base leading-relaxed text-pretty text-foreground md:text-lg md:leading-relaxed"
+					class="text-[0.9375rem] leading-relaxed text-pretty text-foreground md:text-base md:leading-relaxed"
 				>
 					{@render quoteText(featured)}
 				</blockquote>
