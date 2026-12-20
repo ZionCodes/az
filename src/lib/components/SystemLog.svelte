@@ -43,7 +43,7 @@
 	<div class="bar">
 		<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
 		<span>video-pipeline / run</span>
-		<span class="live" class:on={running}>{running ? 'running' : 'idle'}</span>
+		<span class="status" class:on={running}>{running ? 'running' : 'idle'}</span>
 	</div>
 	<ol>
 		{#each lines as line, i (line.stage)}
@@ -95,20 +95,20 @@
 		border-radius: 50%;
 		background: var(--z-term-line);
 	}
-	.live {
+	.status {
 		margin-left: auto;
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
 	}
-	.live::before {
+	.status::before {
 		content: '';
 		width: 6px;
 		height: 6px;
 		border-radius: 50%;
 		background: var(--z-term-dim);
 	}
-	.live.on::before {
+	.status.on::before {
 		background: var(--z-accent);
 		box-shadow: 0 0 0 3px color-mix(in oklab, var(--z-accent) 30%, transparent);
 	}
