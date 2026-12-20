@@ -1012,12 +1012,12 @@ html.dark:has(.z) {
 	left: 0;
 	z-index: 60;
 	margin: 18px 0 0 14px;
-	padding: 5px 11px;
-	border-radius: 999px;
-	background: var(--z-ink);
-	color: var(--z-bg);
-	font-size: 13px;
-	line-height: 18px;
+	padding: 3px 8px;
+	border-radius: 6px;
+	background: linear-gradient(var(--z-hl), var(--z-hl)), var(--z-bg);
+	color: var(--z-ink);
+	font-size: 12px;
+	line-height: 16px;
 	white-space: nowrap;
 	pointer-events: none;
 	opacity: 0;
