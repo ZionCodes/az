@@ -1,10 +1,11 @@
 <script>
+	import Article from '#lib/components/Article.svelte';
+	import PostList from '#lib/components/PostList.svelte';
+	import Contact from '#lib/components/Contact.svelte';
 	import { page } from '$app/state';
-	import Header from '#lib/components/Header.svelte';
-	import Footer from '#lib/components/Footer.svelte';
-	import PostDetail from '#lib/components/PostDetail.svelte';
 
 	let { data } = $props();
+
 	let post = $derived(data.post);
 	let canonicalUrl = $derived(`https://www.automationzion.com${page.url.pathname}`);
 	let ogImage = $derived(post.thumbnailUrl || 'https://www.automationzion.com/og/og-blog.png');
@@ -89,11 +90,16 @@
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- server-built JSON.stringify output, not user input -->
 	{@html jsonLdScriptTag}
 </svelte:head>
+<Article post={data.post} backHref="/blog" backLabel="All writing" />
 
-<div class="flex min-h-screen flex-col">
-	<Header />
-	<main class="grow">
-		<PostDetail {post} backHref="/blog" backLabel="Back to Blog" />
-	</main>
-	<Footer />
-</div>
+{#if data.more.length}
+	<section class="col block">
+		<div class="row-head">
+			<h2>Keep reading.</h2>
+			<a href="/blog" class="see">See all →</a>
+		</div>
+		<PostList posts={data.more} />
+	</section>
+{/if}
+
+<Contact />

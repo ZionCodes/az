@@ -1,8 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-	<rect width="24" height="24" rx="6" fill="#0a0a0a" />
-	<path
-		d="M14.5 2 5 13.5h5.2L9 22l10-12h-5.6L14.5 2Z"
-		fill="#ffffff"
-		transform="translate(12 12) scale(0.72) translate(-12 -12)"
-	/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+	<style>
+		.ink { fill: #141414; }
+		@media (prefers-color-scheme: dark) { .ink { fill: #f2f2f2; } }
+	</style>
+	<mask id="z">
+		<rect width="60" height="60" rx="11" fill="#fff" />
+		<polygon points="-6,20 31,20 6,40 -6,40" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round" />
+		<polygon points="66,40 29,40 54,20 66,20" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round" />
+	</mask>
+	<rect class="ink" width="60" height="60" mask="url(#z)" />
 </svg>

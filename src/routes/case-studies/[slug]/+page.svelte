@@ -1,10 +1,11 @@
 <script>
+	import Article from '#lib/components/Article.svelte';
+	import WorkCard from '#lib/components/WorkCard.svelte';
+	import Contact from '#lib/components/Contact.svelte';
 	import { page } from '$app/state';
-	import Header from '#lib/components/Header.svelte';
-	import Footer from '#lib/components/Footer.svelte';
-	import PostDetail from '#lib/components/PostDetail.svelte';
 
 	let { data } = $props();
+
 	let post = $derived(data.post);
 	let canonicalUrl = $derived(`https://www.automationzion.com${page.url.pathname}`);
 	let ogImage = $derived(
@@ -55,11 +56,20 @@
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- server-built JSON.stringify output, not user input -->
 	{@html jsonLdScriptTag}
 </svelte:head>
+<Article post={data.post} backHref="/case-studies" backLabel="All case studies" />
 
-<div class="flex min-h-screen flex-col">
-	<Header />
-	<main class="grow">
-		<PostDetail {post} backHref="/case-studies" backLabel="Back to Case Studies" />
-	</main>
-	<Footer />
-</div>
+{#if data.more.length}
+	<section class="col wide block">
+		<div class="row-head">
+			<h2>More work.</h2>
+			<a href="/case-studies" class="see">See all →</a>
+		</div>
+		<div class="cards">
+			{#each data.more.slice(0, 2) as item, i (item.id)}
+				<WorkCard {item} index={i} />
+			{/each}
+		</div>
+	</section>
+{/if}
+
+<Contact title="Want something like this built?" />

@@ -1,5 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
-import { getPostBySlug } from '#lib/server/posts.js';
+import { listPostsByCategory, getPostBySlug } from '#lib/server/posts.js';
 
 export async function load({ params, locals, setHeaders }) {
 	setHeaders({
@@ -23,5 +23,6 @@ export async function load({ params, locals, setHeaders }) {
 	// forwards to the current one instead of serving a duplicate page
 	if (params.slug !== post.slug) throw redirect(301, `/case-studies/${post.slug}`);
 
-	return { post };
+	const more = await listPostsByCategory(locals.pb, 'case study', { limit: 4 }).catch(() => []);
+	return { post, more: more.filter((p) => p.id !== post.id).slice(0, 3) };
 }
