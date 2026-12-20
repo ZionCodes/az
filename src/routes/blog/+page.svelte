@@ -297,6 +297,13 @@
 			height: 236px;
 		}
 	}
+	@media (max-width: 380px) {
+		.feat {
+			margin-inline: -16px;
+			padding-inline: 16px;
+			scroll-padding-inline: 16px;
+		}
+	}
 	@media (max-width: 480px) {
 		li a {
 			flex-direction: column;

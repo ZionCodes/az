@@ -24,6 +24,12 @@
 	const isActive = (href) => page.url.pathname.startsWith(href);
 
 	let time = $state('');
+	let menuOpen = $state(false);
+
+	// keep the page from scrolling behind the open mobile menu
+	$effect(() => {
+		document.documentElement.style.overflow = menuOpen ? 'hidden' : '';
+	});
 
 	onMount(() => {
 		initAnalytics();
@@ -58,6 +64,7 @@
 	// afterNavigate also fires once for the initial page load, not just
 	// subsequent client-side navigations, so this alone covers every pageview.
 	afterNavigate(({ to, shallow }) => {
+		menuOpen = false;
 		if (shallow) return;
 		if (to?.url) trackPageview(to.url);
 	});
@@ -70,37 +77,65 @@
 </svelte:head>
 <ModeWatcher disableTransitions={false} defaultMode="light" />
 
+<svelte:window onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)} />
+
 <div class="z">
-	<aside class="side">
+	<aside class="side" class:open={menuOpen}>
 		<a href="/" class="logo" aria-label="Zion Gonet, home">
 			<ZionMark class="zmark" />
 		</a>
 
-		<nav aria-label="Primary">
-			{#each nav as item (item.href)}
-				<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
-			{/each}
-			<a href="/#contact">Contact <span class="live" title="Open to work"></span></a>
-		</nav>
+		<button
+			type="button"
+			class="burger"
+			aria-expanded={menuOpen}
+			aria-controls="site-menu"
+			onclick={() => (menuOpen = !menuOpen)}
+		>
+			<span class="sr-only">Menu</span>
+			<span class="lines" aria-hidden="true"><i></i><i></i></span>
+		</button>
 
-		<div class="side-foot">
-			<a href="mailto:{email}" class="note">
-				<span>email me</span>
-				<span class="addr">{email}</span>
-			</a>
-			<div class="icons">
-				{#each socials as s (s.label)}
-					<a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-						<svg viewBox="0 0 24 24" fill="currentColor"><path d={s.d} /></svg>
-					</a>
+		<div class="drawer" id="site-menu">
+			<nav aria-label="Primary">
+				{#each nav as item (item.href)}
+					<a
+						href={item.href}
+						aria-current={isActive(item.href) ? 'page' : undefined}
+						onclick={() => (menuOpen = false)}>{item.label}</a
+					>
 				{/each}
-			</div>
-			<p class="clock">
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-					><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg
+				<a href="/#contact" onclick={() => (menuOpen = false)}
+					>Contact <span class="live" title="Open to work"></span></a
 				>
-				{time || '--:--'} WAT
-			</p>
+			</nav>
+
+			<div class="side-foot">
+				<a href="mailto:{email}" class="note">
+					<span>email me</span>
+					<span class="addr">{email}</span>
+				</a>
+				<div class="icons">
+					{#each socials as s (s.label)}
+						<a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+							<svg viewBox="0 0 24 24" fill="currentColor"><path d={s.d} /></svg>
+						</a>
+					{/each}
+				</div>
+				<div class="foot-row">
+					<p class="clock">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+							><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg
+						>
+						{time || '--:--'} WAT
+					</p>
+					<button type="button" class="mode-m" onclick={toggleMode} aria-label="Toggle dark mode">
+						<svg viewBox="0 0 24 24" fill="currentColor"
+							><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg
+						>
+					</button>
+				</div>
+			</div>
 		</div>
 	</aside>
 
