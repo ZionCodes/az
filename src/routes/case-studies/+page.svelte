@@ -1,9 +1,14 @@
 <script>
+	import { flip } from 'svelte/animate';
+	import { fade } from 'svelte/transition';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import WorkCard from '#lib/components/WorkCard.svelte';
 	import Pills from '#lib/components/Pills.svelte';
 	import Contact from '#lib/components/Contact.svelte';
 
 	let { data } = $props();
+
+	const still = $derived(prefersReducedMotion.current);
 
 	const groups = [
 		{ key: 'crm', label: 'CRM systems', color: '#4c9cf8', match: /salesforce|hubspot|crm/i },
@@ -87,7 +92,13 @@
 
 	<div class="cards">
 		{#each shown as item, i (item.id)}
-			<WorkCard {item} eager={i < 2} />
+			<div
+				class="cell"
+				animate:flip={{ duration: still ? 0 : 450 }}
+				in:fade={{ duration: still ? 0 : 250, delay: still ? 0 : 120 }}
+			>
+				<WorkCard {item} eager={i < 2} />
+			</div>
 		{/each}
 	</div>
 </section>
@@ -95,6 +106,10 @@
 <Contact title="Want something like this built?" />
 
 <style>
+	.cell {
+		min-width: 0;
+		display: grid;
+	}
 	.showing {
 		margin: 56px 0 0;
 		font-size: 16px;

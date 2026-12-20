@@ -25,13 +25,13 @@
 	const tool = $derived(toolFor(item.label, item.title));
 </script>
 
-<a href="/case-studies/{item.slug}" class="card">
+<a href="/case-studies/{item.slug}" class="card" data-cursor="View case study">
 	<div class="frame">
 		{#if item.stat}
 			<span class="badge">{item.stat}</span>
 		{/if}
 		{#if cover}
-			<img src={cover} alt="" loading={eager ? 'eager' : 'lazy'} />
+			<img src={cover} alt="" data-vt="cover" loading={eager ? 'eager' : 'lazy'} />
 		{:else}
 			<div class="panel">
 				<p class="panel-title">{item.title}</p>
@@ -45,7 +45,7 @@
 					><path fill="currentColor" d="M14.5 2 5 13.5h5.2L9 22l10-12h-5.6L14.5 2Z" /></svg
 				>{/if}
 		</span>
-		<span class="t">{item.title}</span>
+		<span class="t" data-vt="title">{item.title}</span>
 		<span class="sep">/</span>
 		<span class="k">{tags[0] ?? 'Case study'}</span>
 	</p>

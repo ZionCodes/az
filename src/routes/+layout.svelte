@@ -3,7 +3,7 @@
 	import '#lib/components/site.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import geist from '#lib/assets/fonts/geist-variable.woff2?url';
-	import { ModeWatcher, toggleMode } from 'mode-watcher';
+	import { ModeWatcher, setMode } from 'mode-watcher';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { afterNavigate, onNavigate } from '$app/navigation';
@@ -25,6 +25,38 @@
 
 	let time = $state('');
 	let menuOpen = $state(false);
+	let tag = $state({ show: false, x: 0, y: 0, text: '' });
+
+	const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	// theme switch: the new colours spread out in a circle from the button
+	function switchTheme(event) {
+		const root = document.documentElement;
+		const next = root.classList.contains('dark') ? 'light' : 'dark';
+		const apply = () => {
+			setMode(next);
+			root.classList.toggle('dark', next === 'dark');
+		};
+		if (!document.startViewTransition || calm()) return apply();
+
+		const r = event.currentTarget.getBoundingClientRect();
+		const x = r.left + r.width / 2;
+		const y = r.top + r.height / 2;
+		const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+		root.classList.add('theme-vt');
+		const t = document.startViewTransition(apply);
+		t.ready.then(() =>
+			root.animate(
+				{ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+				{
+					duration: 560,
+					easing: 'cubic-bezier(0.2, 0, 0, 1)',
+					pseudoElement: '::view-transition-new(root)'
+				}
+			)
+		);
+		t.finished.finally(() => root.classList.remove('theme-vt'));
+	}
 
 	// keep the page from scrolling behind the open mobile menu
 	$effect(() => {
@@ -33,6 +65,24 @@
 
 	onMount(() => {
 		initAnalytics();
+
+		// desktop: a small label follows the pointer over cards that have one
+		let stopTag = () => {};
+		if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm()) {
+			const move = (e) => {
+				const el = e.target.closest?.('[data-cursor]');
+				tag = el
+					? { show: true, x: e.clientX, y: e.clientY, text: el.dataset.cursor }
+					: { ...tag, show: false };
+			};
+			const hide = () => (tag = { ...tag, show: false });
+			addEventListener('pointermove', move, { passive: true });
+			addEventListener('scroll', hide, { passive: true });
+			stopTag = () => {
+				removeEventListener('pointermove', move);
+				removeEventListener('scroll', hide);
+			};
+		}
 
 		const tick = () => {
 			time = new Date()
@@ -46,25 +96,91 @@
 		};
 		tick();
 		const id = setInterval(tick, 30000);
-		return () => clearInterval(id);
+		return () => {
+			clearInterval(id);
+			stopTag();
+		};
 	});
 
-	// smooth page changes where the browser supports view transitions
+	// smooth page changes where the browser supports view transitions.
+	// The card that was clicked lends its title and cover to the article,
+	// so they glide into place (and back again on the way out).
+	const vtNames = { title: 'vt-title', cover: 'vt-cover' };
+	const clearVt = () => {
+		for (const el of document.querySelectorAll('[data-vt], [data-vt-page]')) {
+			el.style.viewTransitionName = '';
+		}
+	};
+	const visible = (el) => el.getClientRects().length > 0;
+	const tagLink = (path) => {
+		if (!path) return false;
+		const link = [...document.querySelectorAll(`main a[href="${path}"]`)].find(
+			(a) => visible(a) && a.querySelector('[data-vt]')
+		);
+		if (!link) return false;
+		for (const el of link.querySelectorAll('[data-vt]')) {
+			el.style.viewTransitionName = vtNames[el.dataset.vt];
+		}
+		return true;
+	};
+	const tagPage = () => {
+		const els = document.querySelectorAll('main [data-vt-page]');
+		for (const el of els) el.style.viewTransitionName = vtNames[el.dataset.vtPage];
+		return els.length > 0;
+	};
+
 	onNavigate((navigation) => {
 		if (!document.startViewTransition) return;
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (calm()) return;
+		const from = navigation.from?.url.pathname;
+		const to = navigation.to?.url.pathname;
+		if (from === to) return;
+
+		clearVt();
+		const fromLink = tagLink(to);
+		if (!fromLink) tagPage();
+
 		return new Promise((resolve) => {
-			document.startViewTransition(async () => {
+			const transition = document.startViewTransition(async () => {
 				resolve();
 				await navigation.complete;
+				clearVt();
+				if (fromLink) tagPage();
+				else tagLink(from);
 			});
+			transition.finished.finally(clearVt);
 		});
 	});
+
+	// sections further down rise in the first time they scroll into view;
+	// anything already on screen is left alone so nothing flashes
+	let revealer;
+	const setupReveal = () => {
+		revealer?.disconnect();
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		revealer = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) {
+					if (!e.isIntersecting) continue;
+					e.target.classList.add('rv-in');
+					revealer.unobserve(e.target);
+				}
+			},
+			{ rootMargin: '0px 0px -12% 0px' }
+		);
+		for (const el of document.querySelectorAll('main .block')) {
+			if (el.getBoundingClientRect().top < innerHeight) continue;
+			el.classList.add('rv');
+			revealer.observe(el);
+		}
+	};
 
 	// afterNavigate also fires once for the initial page load, not just
 	// subsequent client-side navigations, so this alone covers every pageview.
 	afterNavigate(({ to, shallow }) => {
 		menuOpen = false;
+		tag = { ...tag, show: false };
+		setupReveal();
 		if (shallow) return;
 		if (to?.url) trackPageview(to.url);
 	});
@@ -129,7 +245,7 @@
 						>
 						{time || '--:--'} WAT
 					</p>
-					<button type="button" class="mode-m" onclick={toggleMode} aria-label="Toggle dark mode">
+					<button type="button" class="mode-m" onclick={switchTheme} aria-label="Toggle dark mode">
 						<svg viewBox="0 0 24 24" fill="currentColor"
 							><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg
 						>
@@ -139,7 +255,7 @@
 		</div>
 	</aside>
 
-	<button type="button" class="mode" onclick={toggleMode} aria-label="Toggle dark mode">
+	<button type="button" class="mode" onclick={switchTheme} aria-label="Toggle dark mode">
 		<svg viewBox="0 0 24 24" fill="currentColor"
 			><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg
 		>
@@ -148,4 +264,13 @@
 	<main>
 		{@render children()}
 	</main>
+
+	<div
+		class="cursor-tag"
+		class:show={tag.show}
+		style:translate="{tag.x}px {tag.y}px"
+		aria-hidden="true"
+	>
+		{tag.text}
+	</div>
 </div>

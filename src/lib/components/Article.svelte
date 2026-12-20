@@ -20,13 +20,15 @@
 	);
 </script>
 
+<div class="progress" aria-hidden="true"></div>
+
 <article class="col art">
 	<a href={backHref} class="back">← {backLabel}</a>
 
 	{#if tags.length}
 		<p class="hi tags">{tags.join(' · ')}</p>
 	{/if}
-	<h1 class="title">{post.title}</h1>
+	<h1 class="title" data-vt-page="title">{post.title}</h1>
 	{#if post.introduction}<p class="intro">{post.introduction}</p>{/if}
 
 	<div class="byline">
@@ -38,7 +40,7 @@
 
 	{#if cover}
 		<div class="cover">
-			<img src={cover} alt="" fetchpriority="high" />
+			<img src={cover} alt="" fetchpriority="high" data-vt-page="cover" />
 		</div>
 	{/if}
 

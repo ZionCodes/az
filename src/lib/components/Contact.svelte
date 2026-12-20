@@ -4,6 +4,23 @@
 	let { title = 'Got a process that should run itself?' } = $props();
 	const email = 'ziongonet@gmail.com';
 	const linkedin = socials.find((s) => s.label === 'LinkedIn');
+
+	// the handwritten note writes itself in the first time it comes into view
+	function write(node) {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		node.classList.add('armed');
+		const io = new IntersectionObserver(
+			([e]) => {
+				if (!e.isIntersecting) return;
+				node.classList.add('on');
+				io.disconnect();
+			},
+			{ threshold: 0.6 }
+		);
+		// watch the section, not the note: the clipped note reads as invisible
+		io.observe(node.closest('section') ?? node);
+		return { destroy: () => io.disconnect() };
+	}
 </script>
 
 <section id="contact" class="col last block">
@@ -35,7 +52,7 @@
 			>Connect on LinkedIn ↗</a
 		>
 	</div>
-	<p class="hand">
+	<p class="hand" use:write>
 		<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.4"
 			><path d="M38 18C26 22 10 20 4 4M4 4l-1 7M4 4l6 3" /></svg
 		>

@@ -1,7 +1,12 @@
 <script>
+	import { flip } from 'svelte/animate';
+	import { fade } from 'svelte/transition';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import Pills from '#lib/components/Pills.svelte';
 
 	let { data } = $props();
+
+	const still = $derived(prefersReducedMotion.current);
 
 	const topics = [
 		{ key: 'gtm', label: 'GTM engineering', color: '#4c9cf8' },
@@ -102,9 +107,9 @@
 		<h2 id="featured" class="sr-only">Featured posts</h2>
 		<div class="feat">
 			{#each featured as post (post.id)}
-				<a href="/blog/{post.slug}" class="nf">
+				<a href="/blog/{post.slug}" class="nf" data-cursor="Read post">
 					<div class="ncard">
-						<h3>{post.title}</h3>
+						<h3 data-vt="title">{post.title}</h3>
 						<p>{post.introduction}</p>
 						<span class="foot">
 							<span>{short(post.created)}</span>
@@ -132,13 +137,17 @@
 	</p>
 
 	{#each grouped as g (g.key)}
-		<div class="group">
+		<div
+			class="group"
+			animate:flip={{ duration: still ? 0 : 450 }}
+			in:fade={{ duration: still ? 0 : 250, delay: still ? 0 : 120 }}
+		>
 			<div class="ghead"><span>{g.label}</span><span>{g.posts.length}</span></div>
 			<ul>
 				{#each g.posts as post (post.id)}
 					<li>
 						<a href="/blog/{post.slug}">
-							<span class="t">{post.title}</span>
+							<span class="t" data-vt="title">{post.title}</span>
 							<span class="d">{full(post.created)} <span aria-hidden="true">↗</span></span>
 						</a>
 					</li>

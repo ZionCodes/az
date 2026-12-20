@@ -51,3 +51,23 @@
 ::view-transition-new(side) {
 	animation: none;
 }
+::view-transition-group(vt-title),
+::view-transition-group(vt-cover) {
+	animation-duration: 420ms;
+	animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(vt-title),
+::view-transition-new(vt-title) {
+	height: 100%;
+	width: auto;
+}
+
+/* theme switch: new colours spread out from the button (circle set in JS) */
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+html.theme-vt .side {
+	view-transition-name: none !important;
+}

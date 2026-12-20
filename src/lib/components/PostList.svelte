@@ -9,7 +9,7 @@
 	{#each posts as post (post.id)}
 		<li>
 			<a href="/blog/{post.slug}">
-				<h3>{post.title}</h3>
+				<h3 data-vt="title">{post.title}</h3>
 				<p>{post.introduction}</p>
 				<span class="meta">{fmt(post.created)} · {post.readingTime} min read</span>
 			</a>
