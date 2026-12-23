@@ -7,6 +7,7 @@
 	import WorkCard from '#lib/components/WorkCard.svelte';
 	import PostList from '#lib/components/PostList.svelte';
 	import Contact from '#lib/components/Contact.svelte';
+	import Testimonial from '#lib/components/Testimonial.svelte';
 	import { Signature } from '#lib/components/spell/signature/index.js';
 	import { testimonials } from '#lib/data/testimonials.js';
 	import profilePhoto from '#lib/assets/images/automationzion-profile.webp';
@@ -204,19 +205,7 @@
 	<section class="col block">
 		<h2>From a client.</h2>
 		<p class="sub">{quote.name}, {quote.company}</p>
-		<blockquote>
-			<p>
-				“Zion built an intuitive system where I simply approve the script and upload my audio and
-				slides—<span class="ink">everything else runs automatically.</span>”
-			</p>
-			<details>
-				<summary>Read the full note</summary>
-				<p>{quote.quote}</p>
-			</details>
-			<a href="/case-studies/multilingual-video-podcast-pipeline" class="arrow-link"
-				>See the system ↗</a
-			>
-		</blockquote>
+		<Testimonial {quote} />
 	</section>
 {/if}
 
@@ -396,32 +385,6 @@
 		display: flex;
 		gap: 8px;
 		margin-top: 10px;
-	}
-
-	blockquote {
-		margin: 24px 0 0;
-		color: var(--z-mid);
-	}
-	blockquote > p {
-		margin: 0;
-		font-size: 18px;
-		line-height: 1.5;
-		letter-spacing: -0.01em;
-	}
-	.ink {
-		color: var(--z-ink);
-	}
-	details {
-		margin-top: 14px;
-		font-size: 14px;
-	}
-	summary {
-		cursor: pointer;
-		color: var(--z-ink);
-		width: max-content;
-	}
-	details p {
-		margin: 10px 0 0;
 	}
 
 	.about-head {
